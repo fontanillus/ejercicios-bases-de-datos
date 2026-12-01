@@ -36,7 +36,6 @@
           <p class="mt-5 border-t border-slate-800 pt-4 text-xs text-slate-500">Sin editor SQL ni subida de archivos desde esta página.</p>
         </div>
       </section>
-
       <section aria-label="Resumen de repositorios" class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4" id="stats"></section>
 
       <section id="repositorios" class="scroll-mt-6" aria-labelledby="repositories-title">
@@ -147,8 +146,8 @@
         {
           title: "Consultas MySQL",
           level: "Intermedio",
-          description: "Ejercicios de consultas simples y multitabla (JOIN), creación y eliminación de vistas, variables de sesión y creación de tablas a partir de consultas, utilizando las bases de datos Nómina y Jardinería. Nómina 4 incorpora consultas agrupadas con GROUP BY, HAVING y funciones de agregación (COUNT, SUM, AVG, MIN y MAX) y cálculo de edades con TIMESTAMPDIFF() y CURDATE().",
-          tags: ["MySQL", "SQL", "UF04", "SELECT", "JOIN", "VIEW", "Variables de sesión", "CREATE TABLE AS"],
+          description: "Ejercicios de consultas simples y multitabla (JOIN), creación y eliminación de vistas, variables de sesión y creación de tablas a partir de consultas, utilizando las bases de datos Nómina y Jardinería. Nómina 4 incorpora consultas agrupadas con GROUP BY, HAVING y funciones de agregación (COUNT, SUM, AVG, MIN y MAX) y cálculo de edades con TIMESTAMPDIFF() y CURDATE(). Jardinería 4 incorpora operaciones de conjunto (UNION, INTERSECT y EXCEPT), creación y reutilización de vistas mediante INNER JOIN y funciones de formato LPAD() y CONCAT_WS().",
+          tags: ["MySQL", "SQL", "UF04", "SELECT", "JOIN", "VIEW", "Variables de sesión", "CREATE TABLE AS", "UNION", "INTERSECT", "EXCEPT"],
           url: "https://fontanillus.github.io/consultas_mysql/"
         },
         {
@@ -158,6 +157,13 @@
           tags: ["MySQL", "SQL", "JOIN", "Disponible"],
           url: "https://fontanillus.github.io/join_mysql/",
           linkText: "Ver ejercicios"
+        },
+        {
+          title: "Subconsultas y CTE MySQL",
+          level: "Intermedio",
+          description: "22 ejercicios resueltos sobre subconsultas escalares, multifila, correlacionadas, no correlacionadas y anidadas. Operadores de comparación, ALL, IN, NOT IN, EXISTS, NOT EXISTS y Common Table Expressions (CTE) mediante WITH. Comparación entre sintaxis tradicional y moderna.",
+          tags: ["MySQL", "SQL", "UF04", "Subconsultas", "ALL", "IN", "NOT IN", "EXISTS", "NOT EXISTS", "CTE", "WITH"],
+          url: "https://fontanillus.github.io/Subconsultas_CTE_MySQL/"
         }
       ];
       const levelStyles = {
