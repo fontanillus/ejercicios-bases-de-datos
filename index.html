@@ -40,6 +40,23 @@
             </span>
             <span class="rounded bg-emerald-400/10 px-1.5 py-0.5 text-xs font-medium group-hover:bg-slate-950/10 motion-safe:transition-colors motion-safe:duration-200">Próximamente</span>
           </span>
+          <details id="pastorets-sql" class="group relative w-64 max-w-full">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-emerald-400 bg-slate-950 px-3 py-2 font-semibold text-emerald-400 hover:bg-[#00FF9D] hover:text-slate-950 group-open:bg-emerald-400 group-open:text-slate-950 motion-safe:transition-colors [&::-webkit-details-marker]:hidden">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-5 shrink-0">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+              </svg>
+              Pastorets · Archivos SQL
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="ml-auto size-4 shrink-0 group-open:rotate-180">
+                <path d="m3 6 5 5 5-5" />
+              </svg>
+            </summary>
+            <div class="absolute z-20 mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 p-1 shadow-xl [&_a]:flex [&_a]:min-h-11 [&_a]:items-center [&_a]:rounded-md [&_a]:px-2 [&_a]:hover:bg-emerald-400/10 [&_a]:hover:text-emerald-400">
+              <a href="./pastorest_2026-2.sql" download>pastorest_2026-2.sql</a>
+              <a href="./usuarios_roles.sql" download>usuarios_roles.sql</a>
+              <a href="./administrador_pastorets.sql" download>administrador_pastorets.sql</a>
+              <a href="./usuario_pastorets.sql" download>usuario_pastorets.sql</a>
+            </div>
+          </details>
           <a href="#repositorios" class="text-emerald-400 hover:text-emerald-200">Repositorios</a>
           <a href="https://dev.mysql.com/doc/refman/8.4/en/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">Documentación ↗</a>
         </nav>
@@ -125,6 +142,17 @@
       </article>
     </template>
     <script>
+      const sqlMenu = document.querySelector("#pastorets-sql");
+      document.addEventListener("click", (event) => {
+        if (sqlMenu.open && !sqlMenu.contains(event.target)) sqlMenu.open = false;
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && sqlMenu.open) {
+          sqlMenu.open = false;
+          sqlMenu.querySelector("summary").focus();
+        }
+      });
+
       // Añade un objeto por repositorio; las tarjetas y contadores se generan solos.
       // Formato: { title: "Nombre", level: "Básico", description: "Descripción", tags: ["SELECT"], url: "https://github.com/usuario/repositorio" }
       // Niveles disponibles: Básico, Intermedio, Avanzado.
